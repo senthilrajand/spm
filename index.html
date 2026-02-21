@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asset Management Console</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Asset Management Console</h1>
+      <p>Track assets, depreciation, transfers, AMC contracts, and preventive maintenance schedules.</p>
+    </header>
+
+    <main class="container">
+      <section class="card" id="asset-creation">
+        <h2>Asset Creation & Depreciation Setup</h2>
+        <form id="assetForm" class="grid-form">
+          <label>
+            Asset ID
+            <input type="text" name="assetId" required placeholder="AST-1001" />
+          </label>
+          <label>
+            Asset Name
+            <input type="text" name="assetName" required placeholder="CNC Machine" />
+          </label>
+          <label>
+            Category
+            <select name="category" required>
+              <option value="">Select</option>
+              <option>Machinery</option>
+              <option>Electronics</option>
+              <option>IT Equipment</option>
+              <option>Furniture</option>
+              <option>Vehicle</option>
+            </select>
+          </label>
+          <label>
+            Purchase Date
+            <input type="date" name="purchaseDate" required />
+          </label>
+          <label>
+            Purchase Cost
+            <input type="number" name="purchaseCost" min="0" step="0.01" required placeholder="120000" />
+          </label>
+          <label>
+            Useful Life (Years)
+            <input type="number" name="lifeYears" min="1" required placeholder="10" />
+          </label>
+          <label>
+            Salvage Value
+            <input type="number" name="salvageValue" min="0" step="0.01" required placeholder="10000" />
+          </label>
+          <label>
+            Depreciation Method
+            <select name="method" required>
+              <option>Straight Line</option>
+              <option>Declining Balance</option>
+            </select>
+          </label>
+          <button type="submit">Create Asset</button>
+        </form>
+        <div id="depreciationResult" class="result-box" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="asset-transfer">
+        <h2>Asset Transfer</h2>
+        <form id="transferForm" class="grid-form">
+          <label>
+            Asset ID
+            <input type="text" name="assetId" required placeholder="AST-1001" />
+          </label>
+          <label>
+            From Location
+            <input type="text" name="fromLocation" required placeholder="Plant A" />
+          </label>
+          <label>
+            To Location
+            <input type="text" name="toLocation" required placeholder="Plant B" />
+          </label>
+          <label>
+            Transfer Date
+            <input type="date" name="transferDate" required />
+          </label>
+          <label>
+            Approved By
+            <input type="text" name="approvedBy" required placeholder="Ops Manager" />
+          </label>
+          <button type="submit">Record Transfer</button>
+        </form>
+      </section>
+
+      <section class="card" id="amc-management">
+        <h2>AMC (Annual Maintenance Contract)</h2>
+        <form id="amcForm" class="grid-form">
+          <label>
+            Asset ID
+            <input type="text" name="assetId" required placeholder="AST-1001" />
+          </label>
+          <label>
+            Vendor Name
+            <input type="text" name="vendor" required placeholder="ServiceTech Pvt Ltd" />
+          </label>
+          <label>
+            Start Date
+            <input type="date" name="startDate" required />
+          </label>
+          <label>
+            End Date
+            <input type="date" name="endDate" required />
+          </label>
+          <label>
+            Contract Cost
+            <input type="number" name="cost" min="0" step="0.01" required placeholder="4500" />
+          </label>
+          <label>
+            Coverage Details
+            <textarea name="coverage" rows="3" required placeholder="Labor + spare parts"></textarea>
+          </label>
+          <button type="submit">Add AMC Contract</button>
+        </form>
+      </section>
+
+      <section class="card" id="preventive-maintenance">
+        <h2>Preventive Maintenance</h2>
+        <form id="maintenanceForm" class="grid-form">
+          <label>
+            Asset ID
+            <input type="text" name="assetId" required placeholder="AST-1001" />
+          </label>
+          <label>
+            Maintenance Type
+            <select name="type" required>
+              <option>Monthly Check</option>
+              <option>Quarterly Service</option>
+              <option>Half-Yearly Overhaul</option>
+              <option>Annual Inspection</option>
+            </select>
+          </label>
+          <label>
+            Next Due Date
+            <input type="date" name="dueDate" required />
+          </label>
+          <label>
+            Technician
+            <input type="text" name="technician" required placeholder="R. Kumar" />
+          </label>
+          <label>
+            Priority
+            <select name="priority" required>
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+          <button type="submit">Schedule Maintenance</button>
+        </form>
+      </section>
+
+      <section class="card" id="records">
+        <h2>Recent Records</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Asset ID</th>
+                <th>Details</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="recordRowTemplate">
+      <tr>
+        <td data-col="type"></td>
+        <td data-col="asset"></td>
+        <td data-col="details"></td>
+        <td data-col="date"></td>
+      </tr>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
